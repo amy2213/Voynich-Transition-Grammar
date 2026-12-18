@@ -1,6 +1,12 @@
 # Version 3 release-candidate checklist
 
-Status: corrected evidence complete; final exact-head release gates pending  
+> **HISTORICAL PRE-RELEASE RECORD.** Version 3.0.0 was released on 2026-09-29
+> at commit `b93e87468347c154cbe9c84cb12ebbbdc9823821`. The unchecked items below
+> preserve the state of this checklist before release and are not a current task
+> list. Current authority is `PROJECT_STATE.md`, followed by the Version 3.0.0
+> post-release defect record and the Version 3.1 protocol.
+
+Status at capture: corrected evidence complete; final exact-head release gates pending  
 Opened: 2026-09-29
 
 ## Scientific method

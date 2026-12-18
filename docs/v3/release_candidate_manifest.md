@@ -1,5 +1,10 @@
 # Version 3 release-candidate provenance manifest
 
+> **HISTORICAL PRE-RELEASE RECORD.** Version 3.0.0 was subsequently released on
+> 2026-09-29 at commit `b93e87468347c154cbe9c84cb12ebbbdc9823821`.
+> Statements below describing the tag or DOI as not yet created record the
+> pre-release state and are not current project status.
+
 Status: corrected release candidate; final exact-head freeze pending  
 Prepared: 2026-09-29
 
