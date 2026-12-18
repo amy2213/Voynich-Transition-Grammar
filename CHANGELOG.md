@@ -3,6 +3,20 @@
 All notable changes to this project are documented here. The project uses
 semantic versioning for public releases.
 
+## [Unreleased]
+
+### Corrected
+- Reconciled current-state documentation with the published Version 3 release
+  while preserving the Version 2 historical record.
+- Synchronized the CSV dataset manifest with the authoritative JSON inventory
+  and added a regression check for dataset identifiers and checksums.
+- Allowed the Version 3 command-line analysis to report output paths outside
+  the repository without raising `ValueError` after a successful run.
+- Corrected stale test-count and Ottoman Turkish methodology statements.
+
+No scientific result files or published release artifacts changed in this
+maintenance batch.
+
 ## [3.0.0] - 2026-09-29
 
 ### Corrected

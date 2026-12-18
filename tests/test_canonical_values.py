@@ -29,6 +29,7 @@ Each test has a docstring stating the published value, its source, and the
 tolerance rationale.
 """
 
+import csv
 import hashlib
 import importlib.util
 import json
@@ -275,6 +276,26 @@ class TestResultsFilesExist(unittest.TestCase):
                     json.load(fp)
             except json.JSONDecodeError as e:
                 self.fail(f"{f} is not valid JSON: {e}")
+
+    def test_dataset_manifest_csv_matches_json_authority(self):
+        """The CSV projection must preserve every dataset ID and checksum."""
+        manifest_dir = PROJECT_ROOT / "data" / "manifests"
+        json_rows = json.loads(
+            (manifest_dir / "dataset_manifest.json").read_text(encoding="utf-8")
+        )
+        with (manifest_dir / "dataset_manifest.csv").open(
+            encoding="utf-8", newline=""
+        ) as handle:
+            csv_rows = list(csv.DictReader(handle))
+
+        self.assertEqual(
+            [row["dataset_id"] for row in csv_rows],
+            [row["dataset_id"] for row in json_rows],
+        )
+        self.assertEqual(
+            [row.get("checksum_sha256", "") for row in csv_rows],
+            [row.get("checksum_sha256", "") for row in json_rows],
+        )
 
 
 class TestParadigmNullModel(unittest.TestCase):
@@ -569,6 +590,16 @@ class TestBoundaryAwareAffixUtilities(unittest.TestCase):
         self.assertEqual(summary["replicate_n"], 4)
         self.assertAlmostEqual(summary["fraction_below_neutral"], 0.25)
         self.assertAlmostEqual(summary["fraction_at_or_above_neutral"], 0.75)
+
+    def test_v3_output_path_may_be_outside_repository(self):
+        module = self._load_v3_module("prefix_suffix_v3_output_path")
+        outside = Path("/tmp/voynich-v3-output.json")
+        self.assertEqual(module.output_display_path(outside), outside)
+        inside = PROJECT_ROOT / "results" / "prefix_suffix_v3.json"
+        self.assertEqual(
+            module.output_display_path(inside),
+            Path("results/prefix_suffix_v3.json"),
+        )
 
 
 class TestGeneratedRepairArtifacts(unittest.TestCase):

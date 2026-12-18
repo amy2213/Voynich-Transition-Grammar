@@ -1,5 +1,10 @@
 # Dataset Source Notes
 
+`dataset_manifest.json` is the authoritative machine-readable inventory.
+`dataset_manifest.csv` is a synchronized projection for tabular review. Some
+later records do not contain every legacy metadata field, so those CSV cells
+are intentionally blank; dataset identifiers and checksums must remain aligned.
+
 ## Core Source
 
 **AncientLanguages/Voynich** is the core dataset for all Voynich analysis. It is a Hugging Face dataset containing ~31,000 rows across 8 scholarly transliterations of the Voynich Manuscript. The underlying transliteration data comes from https://www.voynich.nu/data/. Our analysis uses only the Zandbergen-Landini transliteration in EVA (extended) alphabet.
@@ -55,7 +60,7 @@ These would need a separate sourcing pass to include properly.
 
 1. **Leipzig proxy corpora must not be described as historical literary equivalents.** Leipzig Latin is Wikipedia Latin, not Cicero. Leipzig Arabic is Modern Standard Arabic, not Classical Arabic.
 
-2. **Ottoman Turkish is not tested.** All Turkish data is modern. 15th-century Ottoman Turkish had heavy Arabic/Persian loanword influence that could produce different structural metrics.
+2. **Modern Turkish and a small Ottoman Turkish corpus are tested separately.** The modern Turkish comparator is a Leipzig Wikipedia proxy. The Ottoman DUDU treebank is historical but undersized for the main 28,447-token matched analysis; it appears only in the smaller all-system sensitivity. Neither corpus should be treated as a complete proxy for 15th-century Ottoman usage.
 
 3. **Historical Latin, Old French, and historical Italian need a separate sourcing pass** using pinned literary sources (Project Gutenberg or CLTK) with proper provenance tracking.
 
@@ -130,4 +135,4 @@ When the byte-stability rule was added, the following expected SHA-256 entries i
 | English | `king_james_bible_10900.txt` | `43968092…cf02d1` | `954b7510…b91e2` |
 | Voynich (LSI Interlinear) | `LSI_ivtff_0d.txt` | `3f3f2af1…121afa` | `ab6f89c1…267f21` |
 
-Semantic content is identical (CRLF and LF are equivalent for text corpora; Python's default text mode normalizes either). Token counts, line counts, and downstream analysis output are unaffected. The Ottoman Turkish CoNLL-U files were not updated because their manifest entries already recorded the LF-canonical hash. Numerical results in `results/` and the 33 regression tests in `tests/test_canonical_values.py` were unchanged by this refresh.
+Semantic content is identical (CRLF and LF are equivalent for text corpora; Python's default text mode normalizes either). Token counts, line counts, and downstream analysis output are unaffected. The Ottoman Turkish CoNLL-U files were not updated because their manifest entries already recorded the LF-canonical hash. Numerical results and the then-current 33-test suite were unchanged by this May 2026 refresh. The current test count is recorded separately in the repository README and machine-readable test report.

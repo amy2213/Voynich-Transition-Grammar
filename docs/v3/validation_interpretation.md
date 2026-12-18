@@ -258,6 +258,7 @@ The generated JSON and audit report are committed under `results/`.
 
 ## Release recommendation
 
-The corrected estimator and evidence are suitable to proceed through final
-release packaging and exact-head CI. The Version 3 tag should remain uncreated
-until those final gates pass.
+This was the pre-release recommendation. The final gates later passed and the
+Version 3.0.0 tag was created at
+`b93e87468347c154cbe9c84cb12ebbbdc9823821`. The post-release status notice at
+the top of this file now controls interpretation of the affected headlines.

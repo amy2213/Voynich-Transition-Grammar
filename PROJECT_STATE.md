@@ -17,10 +17,11 @@ AUTHORITATIVE ARTIFACT: frozen v3.0.0 release plus post-release defect record; a
 - The all-system 14,380-token sensitivity gives Voynich minimum 1.019 [0.985, 1.060]; Arabic and Georgian comparator minimum intervals also cross neutral at this smaller target.
 - Version 3 reports no cross-system paired p-value; replicate indices have no linguistic pairing.
 - Version 3 validation PR #6 merged to `main` at `67a2eb1b3cb86b75e509de94db685eba607799e4` after exact-head validation and ordinary canonical CI both passed.
+- The current `main` regression suite contains 57 tests and passes under both pytest and direct Python execution.
 - Corrected pre-freeze validation artifact SHA-256: `132ab897cb68a2d1ffe76c204000436761190939b0a4ea6aaca3d7a766fd1585`; committed JSON SHA-256: `ad89a8c3c1f887ba6b767069962f5f70226e4ef3b6949a86f58dc1b7ce28a2a3`.
 - Corrected canonical compatibility artifact SHA-256: `3febe255027419722a452576ea5b06c80fb4458637d777001d62fa171665f944` (run `36624694574`).
-- Earlier pre-review release-candidate package is superseded. A corrected package is rebuilt from the committed corrected JSON/audit and current-head release documents before freeze.
-- The existing Library package is historical pre-review evidence until replaced by the corrected final package after exact-head packaging passes.
+- Earlier pre-review release-candidate packages are superseded by the frozen `v3.0.0` GitHub release package published on 2026-09-29.
+- The Version 3.0.0 post-release defect notice was merged without moving the frozen tag or replacing the release assets.
 - Version 2 scientific/code baseline is finalized and frozen at `039acf4873104d7c8b60a3a5ff946667a8e0193c`.
 - Canonical pipeline passed at that scientific commit.
 - Finalization evidence records 37 pytest tests and 37 direct-execution tests passing.
@@ -39,7 +40,7 @@ AUTHORITATIVE ARTIFACT: frozen v3.0.0 release plus post-release defect record; a
 - Final canonical-run evidence is durably preserved in Google Drive as `Voynich-v2.0.0-final-canonical-run-evidence.zip` (Drive file ID `1Cp-IM0cISpKPd5cnneSDMkxgIvZ3vLPC`).
 - Durable release evidence is preserved in Google Drive as `Voynich-v2.0.0-release-evidence.zip` (Drive file ID `1XF6Vhd0Ybs7W_Ll-2F1YejKjYlRDuvZj`).
 - The preserved release archive contains the source bundle, paper PDF, SHA256SUMS, manifest, validation record, release notes, and frozen tag target.
-- `CITATION.cff`, current release notes, README, and the public dashboard point to Version 2 archival identifiers and scope.
+- `CITATION.cff`, current release notes, README, and the public dashboard identify Version 3.0.0 as the current frozen release while preserving Version 2 archival identifiers and scope.
 - Version 1 preprint releases remain historical and must not be confused with Version 2.
 
 ## Known issues
@@ -51,7 +52,7 @@ AUTHORITATIVE ARTIFACT: frozen v3.0.0 release plus post-release defect record; a
 - Verified post-release 2026-09-29: Version 3.0.0 comparator separation is affix-discovery-threshold dependent; Arabic weaker edge changes from 0.864 at the release thresholds to 1.010 at 1%-30% coverage.
 - Verified post-release 2026-09-29: the frozen v3.0.0 PROJECT_STATE and release-finalization files contain stale pre-release state text.
 - The frozen released paper says both test entry points passed 34 tests, while the frozen machine-readable `results/test_report.json` records 37 pytest and 37 direct-execution tests passed. The machine-readable test report is authoritative. This is a documentation-only discrepancy and does not alter any scientific result, release tag, dataset, estimator, or artifact hash.
-- The original May 2026 public dashboard contained retired claims. The live dashboard source on `main` has been replaced with a Version 2 authority page; the old content remains recoverable through repository history.
+- The original May 2026 public dashboard contained retired claims. The live dashboard source on `main` is now a Version 3.0.0 status page with the affected headlines reopened; the old content remains recoverable through repository history.
 
 ## Blockers
 - None for the historical Version 2 archival release.
@@ -76,10 +77,10 @@ AUTHORITATIVE ARTIFACT: frozen v3.0.0 release plus post-release defect record; a
 - Documentation/control commits after the frozen scientific tag do not replace the verified scientific commit in provenance records.
 
 ## Next action
-Merge the Version 3.0.0 post-release defect/governance correction without moving
-the frozen tag. Then develop Version 3.1 on a separate branch using the
-position-aware null, discovery-threshold sensitivity, symmetric repeat
-adjustment, and outside design review before a new freeze.
+Review and merge the Version 3.1 fixed-endpoint implementation without running
+or promoting a confirmatory result. Then complete the pre-specified discovery
+sensitivity, symmetric repeat adjustment, manuscript-line comparator decision,
+and outside design review before any Version 3.1 freeze.
 
 ## Source-of-truth rules
 - Notion: portfolio state and release decisions

@@ -2,7 +2,7 @@
 
 Current frozen release: `3.0.0`.
 
-**Post-release scientific status:** the Version 3.0.0 cross-corpus affix-ordering headline is **REOPENED** pending Version 3.1. The frozen tag and release remain immutable historical evidence.
+**Post-release scientific status:** the Version 3.0.0 cross-corpus affix-ordering headline is **REOPENED** pending Version 3.1. The frozen tag, release assets, and recorded checksums remain historical evidence and must not be rewritten.
 
 - GitHub release: `v3.0.0`
 - Zenodo concept DOI: `10.5281/zenodo.19996904`
@@ -151,8 +151,9 @@ status is recorded in `docs/v2/canonical_claim_ledger.csv`.
 - Section or quire organization of transition structure.
 - A closed audit or publication-ready repository before Version 2 finalization.
 
-The public dashboard has been replaced with a Version 2 authority page so the
-retired May 2026 claims are no longer presented as current findings.
+The public dashboard is a Version 3.0.0 status page. It identifies the reopened
+headlines, preserves the bounded surviving observations, and does not present
+the retired May 2026 claims as current findings.
 
 ## Canonical methods
 
@@ -177,7 +178,22 @@ The exact classifier audit contains:
 
 See `results/classifier_overlap_report.json`.
 
-## Reproduce the canonical pipeline
+## Reproduce the release analyses
+
+Version 3.0.0 analysis and mechanical audit:
+
+```bash
+python scripts/24_prefix_suffix_v3.py \
+  --replicates 200 \
+  --seed 20260929 \
+  --out results/prefix_suffix_v3_validation.json
+
+python scripts/25_v3_validation_audit.py \
+  --input results/prefix_suffix_v3_validation.json \
+  --out results/prefix_suffix_v3_validation_audit.md
+```
+
+Frozen Version 2 compatibility pipeline:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -185,7 +201,7 @@ python -m pip install pytest
 python run_all.py
 ```
 
-The command validates frozen data, regenerates the core analysis, ambiguity
+`run_all.py` validates frozen data, regenerates the core analysis, ambiguity
 report, and 200-replicate Version 2 prefix/suffix comparison, runs the complete
 suite under both pytest and direct Python execution, requires fresh outputs,
 and writes `results/run_manifest.json`.
@@ -195,10 +211,11 @@ Current test evidence is machine-readable in:
 - `results/test_report.json`
 - `results/test_report.junit.xml`
 
-The frozen test report records 37 pytest tests passed and 37 direct-execution
-tests passed, with zero failures. The released paper contains a documentation-only
-typo stating 34 tests. The machine-readable report controls for test count;
-the discrepancy does not alter any scientific result.
+The current `main` suite contains 57 tests and runs through both pytest and
+direct Python execution. Historical Version 2 finalization evidence records 37
+tests through each entry point. The frozen paper contains a documentation-only
+typo stating 34 tests. The historical discrepancy does not alter any scientific
+result or frozen release artifact.
 
 ## Governance and audit deliverables
 

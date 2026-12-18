@@ -586,6 +586,14 @@ def exact_repeat_robustness(units):
     }
 
 
+def output_display_path(path):
+    """Return a readable path without requiring output to live under ROOT."""
+    try:
+        return path.relative_to(ROOT)
+    except ValueError:
+        return path
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -864,10 +872,7 @@ def main():
             f"suffix_class_n={voy['included_class_n_range']['suffix']}"
         )
 
-    print(
-        f"\nWrote {out.relative_to(ROOT)}",
-        flush=True,
-    )
+    print(f"\nWrote {output_display_path(out)}", flush=True)
 
 
 if __name__ == "__main__":
