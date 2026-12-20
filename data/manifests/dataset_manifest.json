@@ -12,7 +12,7 @@
     "text_type": "scholarly_transliteration",
     "historical_or_modern": "scholarly_transliteration",
     "proxy_status": "no",
-    "license": "unknown",
+    "license": "CC0-1.0",
     "checksum_sha256": "24c7bf7d0a999455825e75fefe5993faf8c3b7b9415923ff6b27c51eb297d759",
     "notes": "Includes Zandbergen-Landini and other transliterations. ~31k rows."
   },
@@ -29,7 +29,7 @@
     "text_type": "literary_text",
     "historical_or_modern": "historical",
     "proxy_status": "no",
-    "license": "public_domain",
+    "license": "public_domain_us",
     "checksum_sha256": "223770e4727bb8040fba39b32952cf8fdb33bb2ed17150c3d0820f6f17fbb37e",
     "notes": "Canterbury Tales in Middle English"
   },
@@ -46,7 +46,7 @@
     "text_type": "religious_text",
     "historical_or_modern": "early_modern",
     "proxy_status": "no",
-    "license": "public_domain",
+    "license": "public_domain_us",
     "checksum_sha256": "954b7510414aaf3f9e2671ef457aae09e7ef0ac4f92e4117c76f8698d49b91e2",
     "notes": "King James Bible"
   },
@@ -317,7 +317,7 @@
     "proxy_status": "no",
     "historical_or_modern": "historical",
     "notes": "14th-20th century texts. 16,890 words. Small corpus — wider CIs expected. Tests SYMM-LOW.",
-    "license": "CC-BY-SA"
+    "license": "CC-BY-SA-4.0"
   },
   {
     "dataset_id": "lsi_interlinear",
@@ -330,6 +330,6 @@
     "proxy_status": "no",
     "historical_or_modern": "historical",
     "notes": "Landini-Stolfi Interlinear file. Contains transcriptions by Currier, FSG/Friedman, Takahashi, Grove, and others, all mapped to EVA. Used for cross-transcription stability validation.",
-    "license": "Public domain"
+    "license": "CC0-1.0"
   }
 ]

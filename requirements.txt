@@ -1,3 +1,5 @@
+# Broad compatibility ranges for development. For exact CI/release
+# reproduction on Python 3.11, install requirements-lock.txt instead.
 # Core pipeline (required for run_all.py)
 datasets>=2.0.0
 scipy>=1.10.0

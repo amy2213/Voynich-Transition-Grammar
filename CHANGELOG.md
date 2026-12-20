@@ -13,6 +13,12 @@ semantic versioning for public releases.
 - Allowed the Version 3 command-line analysis to report output paths outside
   the repository without raising `ValueError` after a successful run.
 - Corrected stale test-count and Ottoman Turkish methodology statements.
+- Added the exact Python 3.11 dependency lock validated by the canonical CI
+  workflow and made CI install that lock.
+- Pinned every third-party GitHub Action to the exact commit previously
+  resolved by a successful canonical run.
+- Clarified the boundary between the MIT software license and third-party data
+  rights, with source-specific attribution records.
 
 No scientific result files or published release artifacts changed in this
 maintenance batch.

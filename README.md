@@ -196,10 +196,15 @@ python scripts/25_v3_validation_audit.py \
 Frozen Version 2 compatibility pipeline:
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install pytest
+python -m pip install "pip==26.3.1"
+python -m pip install -r requirements-lock.txt
+python -m pip check
 python run_all.py
 ```
+
+The lock file reproduces the Python 3.11 dependency set validated by CI.
+`requirements.txt` retains broad lower bounds for exploratory development on
+other environments and is not the release-reproduction authority.
 
 `run_all.py` validates frozen data, regenerates the core analysis, ambiguity
 report, and 200-replicate Version 2 prefix/suffix comparison, runs the complete
@@ -230,6 +235,13 @@ result or frozen release artifact.
 The July closure documents and obsolete results remain available under
 `docs/archive/audit-2026-07/` and `results/archive/pre-v2/`. They are preserved
 for transparency and are not current authority.
+
+## License and third-party data
+
+Original project software and documentation are MIT-licensed. Third-party
+corpora and scholarly transcriptions are not relicensed by that software
+license. Their source-specific rights and attribution requirements are recorded
+in `DATA_LICENSES.md` and `data/manifests/dataset_manifest.json`.
 
 ## Paper and archive status
 
