@@ -8,9 +8,15 @@ This guide covers the corrected Version 3.0.0 result and the preserved Version
 CI uses Python 3.11 on Ubuntu.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install pytest
+python -m pip install "pip==26.3.1"
+python -m pip install -r requirements-lock.txt
+python -m pip check
 ```
+
+`requirements-lock.txt` records the exact dependency set that passed the
+Python 3.11 Ubuntu canonical workflow. `requirements.txt` keeps broader lower
+bounds for development environments and should not be used as the authority
+for exact release reproduction.
 
 ## Version 3.0.0 analysis
 

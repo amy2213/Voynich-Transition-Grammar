@@ -3,11 +3,13 @@
 `dataset_manifest.json` is the authoritative machine-readable inventory.
 `dataset_manifest.csv` is a synchronized projection for tabular review. Some
 later records do not contain every legacy metadata field, so those CSV cells
-are intentionally blank; dataset identifiers and checksums must remain aligned.
+are intentionally blank; dataset identifiers, checksums, and license values
+must remain aligned. See `DATA_LICENSES.md` for the repository-level rights and
+attribution boundary.
 
 ## Core Source
 
-**AncientLanguages/Voynich** is the core dataset for all Voynich analysis. It is a Hugging Face dataset containing ~31,000 rows across 8 scholarly transliterations of the Voynich Manuscript. The underlying transliteration data comes from https://www.voynich.nu/data/. Our analysis uses only the Zandbergen-Landini transliteration in EVA (extended) alphabet.
+**AncientLanguages/Voynich** is the core dataset for all Voynich analysis. It is a Hugging Face dataset containing ~31,000 rows across 8 scholarly transliterations of the Voynich Manuscript. The underlying transliteration data comes from https://www.voynich.nu/data/. Our analysis uses only the Zandbergen-Landini transliteration in EVA (extended) alphabet. Voynich.nu states that its collected manuscript transliterations are available under CC0 and requests source acknowledgment.
 
 ## Historical/Literary Text Comparators
 
@@ -114,7 +116,7 @@ These would need a separate sourcing pass to include properly.
 ### LSI Interlinear File (Cross-Transcription Source)
 - **Source:** voynich.nu (René Zandbergen), beta data directory
 - **URL:** http://www.voynich.nu/data/beta/LSI_ivtff_0d.txt
-- **License:** Public domain (Voynich Manuscript text)
+- **License:** CC0-1.0 under the voynich.nu transcription licensing statement; attribution requested
 - **Format:** IVTFF (Intermediate Voynich MS Transliteration File Format)
 - **Contents:** Interlinear transcriptions by multiple scholars: Currier (C), First Study Group/Friedman (F), Takahashi (H), Grove (V), Tiltman (T), Latham (L), Kluge (K), Stolfi (U), and others. All mapped to EVA alphabet by J. Stolfi.
 - **Purpose:** Cross-transcription stability validation. Tests whether bidirectional symmetry and transition rules are artifacts of ZL tokenization decisions.

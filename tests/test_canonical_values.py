@@ -278,7 +278,7 @@ class TestResultsFilesExist(unittest.TestCase):
                 self.fail(f"{f} is not valid JSON: {e}")
 
     def test_dataset_manifest_csv_matches_json_authority(self):
-        """The CSV projection must preserve every dataset ID and checksum."""
+        """The CSV must preserve every dataset ID, checksum, and license."""
         manifest_dir = PROJECT_ROOT / "data" / "manifests"
         json_rows = json.loads(
             (manifest_dir / "dataset_manifest.json").read_text(encoding="utf-8")
@@ -295,6 +295,10 @@ class TestResultsFilesExist(unittest.TestCase):
         self.assertEqual(
             [row.get("checksum_sha256", "") for row in csv_rows],
             [row.get("checksum_sha256", "") for row in json_rows],
+        )
+        self.assertEqual(
+            [row.get("license", "") for row in csv_rows],
+            [row.get("license", "") for row in json_rows],
         )
 
 

@@ -18,6 +18,9 @@ AUTHORITATIVE ARTIFACT: frozen v3.0.0 release plus post-release defect record; a
 - Version 3 reports no cross-system paired p-value; replicate indices have no linguistic pairing.
 - Version 3 validation PR #6 merged to `main` at `67a2eb1b3cb86b75e509de94db685eba607799e4` after exact-head validation and ordinary canonical CI both passed.
 - The current `main` regression suite contains 57 tests and passes under both pytest and direct Python execution.
+- CI and release-reproduction commands use `requirements-lock.txt`, the exact Python 3.11 dependency set validated by canonical workflow run 101.
+- Third-party GitHub Actions are pinned to the exact commits resolved by canonical workflow run 101.
+- Third-party corpus rights are recorded separately from the MIT software license in `DATA_LICENSES.md` and the synchronized dataset manifests.
 - Corrected pre-freeze validation artifact SHA-256: `132ab897cb68a2d1ffe76c204000436761190939b0a4ea6aaca3d7a766fd1585`; committed JSON SHA-256: `ad89a8c3c1f887ba6b767069962f5f70226e4ef3b6949a86f58dc1b7ce28a2a3`.
 - Corrected canonical compatibility artifact SHA-256: `3febe255027419722a452576ea5b06c80fb4458637d777001d62fa171665f944` (run `36624694574`).
 - Earlier pre-review release-candidate packages are superseded by the frozen `v3.0.0` GitHub release package published on 2026-09-29.
